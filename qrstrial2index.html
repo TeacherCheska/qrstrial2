@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#12264d">
+<title>Santa's Magical Letter Bag: Q, R, S</title>
+<style>
+:root{--ink:#183052;--cream:#fffaf0;--gold:#ffd466;--red:#d84455;--green:#22896d;--blue:#297bb8;--panel:rgba(255,250,240,.94);--shadow:0 12px 30px #07162a66}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:#12264d;touch-action:manipulation}
+button,select,input{font:inherit}
+button{border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #ffe27a;outline-offset:3px}
+#world{position:fixed;inset:0;width:100%;height:100%;z-index:-3}
+.aurora{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 18% 20%,#42d9bd22,transparent 37%),radial-gradient(ellipse at 75% 15%,#d16beb22,transparent 38%),linear-gradient(180deg,#0f1d48aa,#273e7044 58%,#10244566)}
+.snow{position:fixed;inset:-10% 0 0;z-index:-1;pointer-events:none;background-image:radial-gradient(3px 3px at 12% 18%,#fff 50%,transparent 55%),radial-gradient(2px 2px at 38% 62%,#fff 50%,transparent 55%),radial-gradient(3px 3px at 72% 33%,#fff 50%,transparent 55%),radial-gradient(2px 2px at 88% 78%,#fff 50%,transparent 55%);background-size:190px 190px,260px 260px,220px 220px,300px 300px;animation:snowfall 18s linear infinite;opacity:.72}
+@keyframes snowfall{to{background-position:0 400px,0 560px,0 440px,0 620px}}
+#app{height:100%;display:flex;flex-direction:column;padding:clamp(8px,1.3vw,18px);gap:10px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;color:white;min-height:44px}
+.brand{font-weight:1000;font-size:clamp(15px,2vw,24px);text-shadow:0 2px 5px #07162a}
+.top-actions{display:flex;gap:8px}
+.small-btn{border-radius:14px;background:#fff2d9;color:#173152;padding:9px 13px;font-weight:900;box-shadow:0 4px 0 #b18f58}
+main{width:min(1200px,100%);margin:auto;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.panel{width:100%;max-height:100%;overflow:auto;background:var(--panel);border:4px solid #fff;border-radius:28px;box-shadow:var(--shadow);padding:clamp(14px,2.4vw,30px);text-align:center;position:relative}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(27px,5vw,56px);line-height:1.04;color:#b12d48;text-shadow:0 3px #ffd978;margin-bottom:8px}
+h2{font-size:clamp(24px,3vw,38px);margin-bottom:10px;color:#183052}
+h3{margin:8px 0}
+.subtitle{font-size:clamp(16px,2.3vw,25px);font-weight:800;margin:8px 0 18px}
+.hero-art{height:clamp(130px,25vh,245px);display:flex;align-items:center;justify-content:center;gap:clamp(2px,2vw,26px);margin:0 auto 12px}
+.hero-art svg{height:100%;max-width:28%;overflow:visible}
+.hero-santa{height:100%!important;max-width:38%!important}
+.nav-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px auto;max-width:1000px}
+.big-btn{min-height:62px;padding:12px 10px;border-radius:18px;color:white;font-size:clamp(15px,2vw,21px);font-weight:1000;box-shadow:0 6px 0 #0003,0 9px 16px #13294a22;transition:transform .12s,filter .12s}
+.big-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #0003}
+.red{background:linear-gradient(#f06a70,#c83950)}.green{background:linear-gradient(#42b98b,#178163)}.blue{background:linear-gradient(#51a9db,#2876b5)}.purple{background:linear-gradient(#a77be3,#7553b5)}.gold{background:linear-gradient(#ffd96d,#e3a928);color:#583d10}.pink{background:linear-gradient(#ef8cc2,#cf508e)}
+.row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.action{border-radius:14px;padding:11px 17px;color:white;font-weight:900;background:#287db7;box-shadow:0 4px 0 #17537d}
+.action.alt{background:#efae32;color:#54370a;box-shadow:0 4px 0 #a66d17}
+.action.soft{background:#e5f1fb;color:#20476d;box-shadow:0 4px 0 #a7bfd1}
+.action.danger{background:#c94c5b;box-shadow:0 4px 0 #8e2d3a}
+.letter{font-weight:1000;font-size:clamp(70px,14vw,150px);line-height:.95;color:#c73850;text-shadow:0 5px 0 #ffda7c}
+.lower{color:#287cb3}
+.learn-layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px;max-width:840px;margin:auto}
+.vocab-art{height:clamp(150px,34vh,300px);width:100%;background:linear-gradient(145deg,#dff7ff,#fff3d4);border:3px solid white;border-radius:22px;box-shadow:inset 0 0 0 2px #c9dce6,0 8px 18px #172f4a22}
+.word{font-size:clamp(25px,4vw,42px);font-weight:1000;color:#207b65;margin:5px}
+.callout{font-weight:800;font-size:clamp(16px,2vw,21px)}
+.status{font-size:clamp(17px,2vw,24px);font-weight:1000;margin:7px}
+.target{font-size:clamp(40px,7vw,72px);color:#c63850;text-shadow:0 3px #ffd66d}
+.game-area{height:min(48vh,420px);min-height:230px;border-radius:22px;position:relative;overflow:hidden;border:3px solid white;background:linear-gradient(#8fd4f4aa,#f7fcffcc 75%);box-shadow:inset 0 0 0 2px #a5c5d5}
+.faller{position:absolute;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#fff,#a9eaff 55%,#5f9acb);border:3px solid #fff;box-shadow:0 4px 12px #24507988;font-size:32px;font-weight:1000;color:#b63850;animation:drop linear forwards;touch-action:manipulation}
+@keyframes drop{to{transform:translateY(520px) rotate(25deg)}}
+.scoreline{display:flex;justify-content:center;gap:clamp(12px,4vw,45px);font-size:clamp(16px,2vw,23px);font-weight:1000;margin:5px}
+.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(70px,130px));justify-content:center;gap:10px;margin:12px auto}
+.mem-card{height:clamp(86px,15vh,135px);border-radius:16px;background:linear-gradient(145deg,#db4555,#a72843);border:4px solid #fff;box-shadow:0 6px 0 #7b2435;position:relative;transform-style:preserve-3d;transition:transform .35s;display:grid;place-items:center;color:#fff;font-size:clamp(30px,5vw,56px);font-weight:1000}
+.mem-card:before{content:"";position:absolute;inset:9px;border:2px dashed #ffd876;border-radius:10px}
+.mem-card.open{background:linear-gradient(145deg,#fff,#eaf7ff);color:#1b355*
+
